@@ -127,12 +127,11 @@
 <body>
 
     <header>
-        <h1>Ecological Predictors</h1>
+        <h1>Predicting SWE</h1>
         <p>
-            Exploring ecological health in Washington
-            State Parks using Machine Learning
+            Building a recurrent neural network to predict snowpack in Copper Mountain, Colorado.
         </p>
-        <p>INFO 4604 | Portfolio Project 1</p>
+        <p>INFO 4604 | Portfolio Project 2</p>
     </header>
 
     <nav>
@@ -146,24 +145,17 @@
         <h2>Project Overview</h2>
 
         <p>
-            This project uses open data from Washington
-            State's geospatial data program to analyze
-            connections between ecological health
-            within state parks and relevant
-            predictive factors.
+            This project is split into two parts. Part one uses USDA open data to build an RNN model that used historical SWE (Snow Water Equivalent) data to predict SWE trends, and compare them to the real data. The second part used information collected from the first part, to build a larger model which could predict future SWE trends.
         </p>
 
         <h3>Research Question</h3>
         <p>
-            Which environmental and ecological
-            characteristics are most useful for
-            predicting vegetation conditions
-            in Washington State Parks?
+            How accurately can recurrent neural networks be used to predict future snowpack trends?
         </p>
 
         <h3>Dataset</h3>
         <p>
-            The analysis uses a vegetation surveys dataset. This dataset contains various environmental measurements in Washington State parks, as well as a ecological health rank rating. The CSV download will be linked below:
+            The analysis uses a dataset from USDA which contains historical monthly SWE levels (inches) at Copper Mountain. The data started at the 1978 water year. The CSV download will be linked below:
         </p>
         <a href="PARKS_-_Vegetation_Surveys.csv"
            download
@@ -173,31 +165,27 @@
     </section>
 
     <section id="exploration">
-        <h2>Data Exploration</h2>
+        <h2>Part: 1</h2>
 
+        <h3>Data Exploration</h3>
         <p>
-            I originally identified 13 potential predictors from the dataset, which later turned into 9 due to incomplete/unformatted entries is certain columns. These turned out to be:
+            First, I tried to deduce what the optimal type of RNN would be. I split the data into train and test data. I compared model predictions to the actual data, and used R^2 & RMSE measurment to compare the effectiveness between models. I tested four different parameters:
         </p>
         <ol>
-            <li>% tree coverage</li>
-            <li>% shrub coverage</li>
-            <li>% water coverage</li>
-            <li>Wildlife inhabitance classifications</li>
-            <li>Livestock usage classifications</li>
-            <li>% exotic plant species coverage</li>
-            <li>% bare ground coverage</li>
-            <li>Development status classifications</li>
-            <li>Size in acres</li>
+            <li>Model type (Simple RNN, LSTM, GRU)</li>
+            <li># of RNN units</li>
+            <li>Sequence length</li>
+            <li># of epochs</li>
         </ol>
         <p>
-            My target variable was an ecological rank classification ranging from A - F. After checking for feature imbalance, I ended up combining ranks D - F into a D rank to create a more balanced dataset. I excluded outliers leaving myself with this these distributions:
+            After testing, I found that the optimal model was an LSTM with 256 units, a sequence length of 12, and 200 epochs. Here were my results from the testing phase. I compared different versions amongst the three different types of models, and then compared the best version of each type of model.
         </p>
         <img src="images/portfolioProjectOutliers.png"
          alt="Predictor Variable Distributions"
          width="700">
 
         <p>
-            Then I used one-hot encoding to encode my categorical features. I used this method becuase though my features were ordinal, they did not have set ratio variations, and were therefore not fit for ordinal encoding. I used a min-max scalar to scale my data, and checked for correlation making sure no columns had a correlation greater than .85.
+            I used R^2 and RMSE to evaluate the model as a whole, but I also looked at these measurments specifically for how well the model predicted the 2026 water year. This is because the 2026 water year had the most variance amongst the test phase years, and I wanted to see which model would be able to predict that the most effectievly.
         </p>
     </section>
 
