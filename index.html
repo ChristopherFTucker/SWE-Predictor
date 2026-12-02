@@ -157,7 +157,7 @@
         <p>
             The analysis uses a dataset from USDA which contains historical monthly SWE levels (inches) at Copper Mountain. The data started at the 1978 water year. The CSV download will be linked below:
         </p>
-        <a href="PARKS_-_Vegetation_Surveys.csv"
+        <a href="copper_mountain_snowpack.csv"
            download
            class="download-button">
             Download Dataset (CSV)
@@ -210,7 +210,7 @@
             I also plotted the predicted values alongside the actual values, to visualize the predictive power.
         </p>
         <img src="images/PPpart1.png"
-         alt="Predictor Variable Distributions"
+         alt="Model 1 predictions"
          width="700">
     </section>
 
@@ -219,7 +219,7 @@
 
         <h3>Model Building</h3>
         <p>
-            Next I built a model that could predict future, unknown SWE trends. Since this model did not have historical data to use for its evaluations, I needed to modify my model design. I kept the overall schema but used 36 dense layers instead of one, so the model could predict 36 months based off of a single sequence. This required creating custom input and output sequences to train the model to predict 36 months of data consecutively.
+            Next I built a model that could predict future, unknown SWE trends. Since this model did not have historical data to use for its evaluations, I needed to modify my model design. I kept the overall schema but used 36 output neurons instead of one, so the model could predict 36 months based off of a single sequence. This required creating custom input and output sequences to train the model to predict 36 months of data consecutively.
         </p>
         <p>
             Model Design:
@@ -238,7 +238,7 @@
             Since these are future predictions, there is no way to evaluate the accuracy, but I have included the models predictions below.
         </p>
         <img src="images/PPpart2.png"
-         alt="Predictor Variable Distributions"
+         alt="Model 2 predictions"
          width="700">
     </section>
     
@@ -249,7 +249,7 @@
         <p>
             The complete, annotated notebook is viewable here.
         </p>
-        <a href="https://nbviewer.org/github/ChristopherFTucker/ecological-predictors/blob/main/portfolio%20project%20%231.ipynb"
+        <a href="https://nbviewer.org/github/ChristopherFTucker/SWE-Predictor/blob/main/portfolio%20project%20%232.ipynb"
            target="_blank"
            rel="noopener noreferrer"
            class="button">
@@ -257,7 +257,7 @@
         </a>
 
         <a class="button"
-           href="https://github.com/ChristopherFTucker/ecological-predictors">
+           href="https://github.com/ChristopherFTucker/SWE-Predictor">
             View Project on GitHub
         </a>
     </section>
